@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Teams · Clutch{% endblock %}
+{% block content %}
+<h1 class="display">Teams</h1>
+{% if me %}
+<form method="post" class="panel inline">
+  <label>Team name <input name="name" required></label>
+  <label>Tag <input name="tag" maxlength="5" required></label>
+  <button class="btn">Create team</button>
+</form>
+{% else %}
+<p class="muted"><a href="{{ url_for('login') }}">Log in</a> to create a team.</p>
+{% endif %}
+<section class="list">
+  {% for t in teams %}
+  <a class="row reveal" style="--d:{{ loop.index0 * 60 }}ms" href="{{ url_for('team', tid=t.id) }}">
+    <div class="tag">{{ t.tag }}</div>
+    <div class="row-main"><h2>{{ t.name }}</h2><p class="muted">Owner: {{ t.owner }}</p></div>
+    <div class="row-end muted">{{ t.n }} player{{ '' if t.n == 1 else 's' }}</div>
+  </a>
+  {% else %}
+  <div class="empty panel"><h2>No teams yet</h2><p class="muted">Create the first team to get started.</p></div>
+  {% endfor %}
+</section>
+{% endblock %}

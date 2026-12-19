@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1160"/><stop offset=".35" stop-color="#a855f7"/><stop offset=".7" stop-color="#f472b6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+<filter id="bl"><feGaussianBlur stdDeviation="10"/></filter>
+</defs>
+<rect width="600" height="800" fill="url(#bg)"/>
+<circle cx="300" cy="260" r="330" fill="none" stroke="#c084fc" stroke-width="10" stroke-dasharray="26 18" opacity=".55"/>
+<circle cx="300" cy="260" r="360" fill="#6d28d9" opacity=".22"/>
+<g fill="#fff" opacity=".6" filter="url(#bl)"><ellipse cx="110" cy="620" rx="130" ry="36"/><ellipse cx="500" cy="660" rx="150" ry="40"/><ellipse cx="300" cy="720" rx="180" ry="34"/></g>
+<polygon points="130,440 470,440 400,610 300,700 200,610" fill="#115e59"/>
+<polygon points="130,440 470,440 440,470 160,470" fill="#4ade80"/>
+<ellipse cx="300" cy="440" rx="170" ry="30" fill="#86efac"/>
+<g fill="#e2e8f0"><polygon points="190,430 190,330 250,330 250,430"/><polygon points="250,430 250,380 330,380 330,430"/><polygon points="330,430 400,330 400,430"/></g>
+<g fill="#94a3b8"><polygon points="190,330 220,300 250,330"/></g>
+<g stroke="#64748b" stroke-width="3" fill="none"><path d="M190 380H250M220 330V430M270 405H330M360 380L400 430"/></g>
+<g fill="#fff"><polygon points="450,150 462,182 496,184 470,204 479,238 450,219 421,238 430,204 404,184 438,182" opacity=".9"/></g>
+<path d="M60 200Q140 120 220 200" fill="none" stroke="#fff" stroke-width="3" opacity=".5"/>
+</svg>

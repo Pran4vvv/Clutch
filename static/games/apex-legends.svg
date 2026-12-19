@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice">
+<defs>
+<radialGradient id="bg" cx=".5" cy="1" r="1.1"><stop offset="0" stop-color="#f97316"/><stop offset=".4" stop-color="#7c2d12"/><stop offset="1" stop-color="#14070a"/></radialGradient>
+<radialGradient id="gl"><stop offset="0" stop-color="#ef4444" stop-opacity=".7"/><stop offset="1" stop-color="#ef4444" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="600" height="800" fill="url(#bg)"/>
+<circle cx="300" cy="330" r="250" fill="url(#gl)"/>
+<g fill="none" stroke="#fb923c" stroke-linejoin="round">
+<polygon points="300,60 508,180 508,420 300,540 92,420 92,180" stroke-width="3" opacity=".5"/>
+<polygon points="300,120 456,210 456,390 300,480 144,390 144,210" stroke-width="4" opacity=".7"/>
+<polygon points="300,180 404,240 404,360 300,420 196,360 196,240" stroke-width="5" opacity=".95"/>
+</g>
+<polygon points="300,230 372,350 228,350" fill="#fff" opacity=".95"/>
+<polygon points="300,262 346,340 254,340" fill="#ef4444"/>
+<g stroke="#fff" stroke-linecap="round" opacity=".6"><path d="M60 700L260 520" stroke-width="4"/><path d="M110 760L300 580" stroke-width="3"/><path d="M20 620L180 480" stroke-width="2"/></g>
+<g fill="#fdba74" opacity=".85"><polygon points="520,520 540,560 510,570"/><polygon points="80,300 96,330 70,338"/><polygon points="540,300 552,322 534,328"/></g>
+<polygon points="0,760 120,690 220,740 340,670 450,740 600,680 600,800 0,800" fill="#14070a"/>
+</svg>

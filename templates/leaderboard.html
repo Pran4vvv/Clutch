@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Leaderboard · Clutch{% endblock %}
+{% block content %}
+<h1 class="display">Leaderboard</h1>
+<p class="muted">Ranked by titles, then match wins.</p>
+<div class="table-scroll">
+<table class="board">
+  <thead><tr><th>#</th><th>Team</th><th>Titles</th><th>Wins</th><th>Played</th><th>Win rate</th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+  <tr class="reveal" style="--d:{{ loop.index0 * 55 }}ms">
+    <td>{{ loop.index }}</td>
+    <td><span class="tag">{{ r.tag }}</span> {{ r.name }}</td>
+    <td data-count="{{ r.titles }}">{{ r.titles }}</td>
+    <td data-count="{{ r.wins }}">{{ r.wins }}</td>
+    <td data-count="{{ r.played }}">{{ r.played }}</td>
+    <td><div class="meter small"><i style="--fill:{{ (r.wins / r.played * 100)|round|int if r.played else 0 }}%"></i></div></td>
+  </tr>
+  {% else %}
+  <tr><td colspan="6" class="muted">No teams yet.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

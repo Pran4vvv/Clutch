@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Privacy · Clutch{% endblock %}
+{% block content %}
+<section class="page-head"><p class="eyebrow">Legal</p><h1 class="display">Privacy</h1></section>
+<article class="prose">
+  <p>This page explains what Clutch stores and why.</p>
+  <h2>What we store</h2>
+  <p>Your username, your password (stored only as a one-way hash, never as plain text), your role, the teams and players you create, tournament registrations, chat messages, and any message you send through the contact form, including the name and email you enter.</p>
+  <h2>Cookies</h2>
+  <p>Clutch uses one session cookie to keep you logged in. It does not use advertising or tracking cookies.</p>
+  <h2>Third-party content</h2>
+  <p>Pages load fonts from Google Fonts. If a game card is set up with a YouTube trailer, that card loads the thumbnail and preview from YouTube, which may receive your IP address and device details according to its own policy.</p>
+  <h2>Who can see what</h2>
+  <p>Team chats are visible to the team owner, the members they add, and organizers. Tournament chats, team names and tournament results are visible to everyone. Contact messages are visible to organizers.</p>
+  <h2>Your choices</h2>
+  <p>You can delete your own chat messages. To ask for your account or data to be removed, <a href="{{ url_for('contact') }}">contact us</a>.</p>
+</article>
+{% endblock %}

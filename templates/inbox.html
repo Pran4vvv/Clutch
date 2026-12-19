@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Inbox · Clutch{% endblock %}
+{% block content %}
+<section class="page-head">
+  <p class="eyebrow">Organizers</p>
+  <h1 class="display">Inbox</h1>
+</section>
+<section class="list">
+  {% for m in rows %}
+  <div class="row reveal msg-row" style="--d:{{ loop.index0 * 60 }}ms">
+    <div class="row-main">
+      <h2>{{ m.topic }}</h2>
+      <p>{{ m.body }}</p>
+      <p class="muted">{{ m.name }} &middot; <a href="mailto:{{ m.email }}">{{ m.email }}</a> &middot; {{ m.created_at }} UTC</p>
+    </div>
+    <form method="post" action="{{ url_for('delete_message', mid=m.id) }}" data-confirm="Delete this message?"><button class="btn ghost danger small">Delete</button></form>
+  </div>
+  {% else %}
+  <div class="empty panel"><h2>No messages yet</h2><p class="muted">Messages from the contact page show up here.</p></div>
+  {% endfor %}
+</section>
+{% endblock %}

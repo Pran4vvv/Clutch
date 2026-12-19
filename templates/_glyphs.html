@@ -1,0 +1,13 @@
+{% macro glyph(slug) -%}
+<svg class="game-glyph" viewBox="0 0 100 100" aria-hidden="true">
+{%- if slug == 'valorant' %}<circle cx="50" cy="50" r="26"/><path d="M50 8V34M50 66V92M8 50H34M66 50H92"/><circle cx="50" cy="50" r="3" fill="currentColor"/>
+{%- elif slug == 'league-of-legends' %}<path d="M50 8L86 50L50 92L14 50Z"/><path d="M50 26L68 50L50 74L32 50Z"/><path d="M50 8V26M50 74V92M14 50H32M68 50H86"/>
+{%- elif slug == 'counter-strike-2' %}<path d="M12 30V12H30M70 12H88V30M88 70V88H70M30 88H12V70"/><circle cx="50" cy="50" r="22"/><path d="M50 20V38M50 62V80M20 50H38M62 50H80"/>
+{%- elif slug == 'dota-2' %}<path d="M50 8L86 29V71L50 92L14 71V29Z"/><path d="M50 30L68 62H32Z"/><path d="M50 8V30"/>
+{%- elif slug == 'rocket-league' %}<circle cx="62" cy="38" r="24"/><path d="M62 24L74 34L70 48H54L50 34Z"/><path d="M10 70L42 56M6 84L46 66M22 94L54 80"/>
+{%- elif slug == 'fortnite' %}<circle cx="50" cy="50" r="40" stroke-dasharray="7 9"/><path d="M28 72L50 22L72 72Z"/><path d="M38 54H62M44 40H56"/>
+{%- elif slug == 'apex-legends' %}<circle cx="50" cy="50" r="40"/><path d="M50 22L76 70H24Z"/><path d="M50 40L63 66H37Z"/>
+{%- else %}<path d="M50 8L84 20V50C84 72 68 86 50 94C32 86 16 72 16 50V20Z"/><path d="M56 28L40 54H58L44 74"/>
+{%- endif %}
+</svg>
+{%- endmacro %}

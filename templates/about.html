@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% from "_sections.html" import steps, cta %}
+{% block title %}About · Clutch{% endblock %}
+{% block content %}
+<section class="page-head">
+  <p class="eyebrow">About us</p>
+  <h1 class="display">We run the bracket so you can play</h1>
+  <p class="lede">Clutch is a tournament manager for esports. It gives organizers a fast way to run events and gives teams a clear place to register, follow the action and talk to each other.</p>
+</section>
+
+<section class="band split">
+  <div>
+    <h2 class="section-title reveal">What Clutch does</h2>
+    <p class="reveal">Running a tournament usually means spreadsheets, group chats and a lot of copying results between them. Clutch puts it in one place: sign-ups, rosters, brackets, scores, standings and chat.</p>
+    <p class="reveal" style="--d:80ms">It supports any game. Organizers can pick one of the featured titles or type their own, and the bracket works the same way for all of them.</p>
+  </div>
+  <div class="values">
+    <div class="card reveal"><b>Single elimination</b><p class="muted">Clean knockout brackets with random seeding and automatic byes.</p></div>
+    <div class="card reveal" style="--d:120ms"><b>Live results</b><p class="muted">Scores update the bracket, move winners on and crown the champion.</p></div>
+    <div class="card reveal" style="--d:240ms"><b>Team chat</b><p class="muted">A private chat for each team and an open chat for every tournament.</p></div>
+  </div>
+</section>
+
+<section class="band">
+  <p class="eyebrow">Who it is for</p>
+  <h2 class="section-title reveal">Two ways to use Clutch</h2>
+  <div class="role-grid">
+    <a class="role-card reveal" href="{{ url_for('register_as', who='player') }}">
+      <span class="role-no">Players</span>
+      <h2>Compete</h2>
+      <p class="muted">Build a team, join open tournaments and follow your bracket.</p>
+      <span class="go">Create a player account &rarr;</span>
+    </a>
+    <a class="role-card org reveal" style="--d:140ms" href="{{ url_for('register_as', who='organizer') }}">
+      <span class="role-no">Organizers</span>
+      <h2>Run events</h2>
+      <p class="muted">Create tournaments, start brackets and report scores.</p>
+      <span class="go">Create an organizer account &rarr;</span>
+    </a>
+  </div>
+</section>
+
+<section class="band">
+  <p class="eyebrow">How it works</p>
+  <h2 class="section-title reveal">Four steps to a final</h2>
+  {{ steps() }}
+</section>
+
+{{ cta(me) }}
+{% endblock %}

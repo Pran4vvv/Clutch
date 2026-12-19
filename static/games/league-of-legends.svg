@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#04112b"/><stop offset=".6" stop-color="#0a2e57"/><stop offset="1" stop-color="#1c5a86"/></linearGradient>
+<linearGradient id="cr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#c8a24a"/><stop offset="1" stop-color="#2dd4ff"/></linearGradient>
+<radialGradient id="gl"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".8"/><stop offset="1" stop-color="#c8a24a" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="600" height="800" fill="url(#bg)"/>
+<g fill="#fff" opacity=".7"><circle cx="70" cy="80" r="2"/><circle cx="160" cy="150" r="1.5"/><circle cx="500" cy="90" r="2"/><circle cx="440" cy="190" r="1.5"/><circle cx="110" cy="260" r="1.5"/><circle cx="540" cy="300" r="2"/><circle cx="30" cy="380" r="1.5"/></g>
+<circle cx="300" cy="300" r="270" fill="url(#gl)"/>
+<polygon points="0,560 120,420 210,500 330,380 450,490 540,410 600,470 600,800 0,800" fill="#071d3f"/>
+<polygon points="0,640 100,540 230,620 360,520 480,610 600,540 600,800 0,800" fill="#05142e"/>
+<polygon points="300,90 395,300 300,540 205,300" fill="url(#cr)"/>
+<g fill="none" stroke="#fff" stroke-width="2" opacity=".65"><path d="M300 90V540M205 300H395M300 90L350 300L300 540L250 300Z"/></g>
+<polygon points="300,90 395,300 300,300" fill="#fff" opacity=".25"/>
+<ellipse cx="300" cy="590" rx="210" ry="44" fill="none" stroke="#c8a24a" stroke-width="3" stroke-dasharray="10 8"/>
+<ellipse cx="300" cy="590" rx="140" ry="28" fill="none" stroke="#2dd4ff" stroke-width="2" opacity=".7"/>
+<g fill="#ffe9a8"><polygon points="130,330 145,360 130,390 115,360"/><polygon points="480,250 492,276 480,302 468,276"/><polygon points="95,200 104,220 95,240 86,220" opacity=".7"/><polygon points="520,420 530,440 520,460 510,440" opacity=".7"/></g>
+</svg>

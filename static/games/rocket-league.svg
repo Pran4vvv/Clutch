@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d4ed8"/><stop offset=".48" stop-color="#0b1030"/><stop offset=".52" stop-color="#0b1030"/><stop offset="1" stop-color="#f97316"/></linearGradient>
+<radialGradient id="gl"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="tb" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#60a5fa" stop-opacity="0"/></linearGradient>
+<linearGradient id="to" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#fdba74"/><stop offset="1" stop-color="#fdba74" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="600" height="800" fill="url(#bg)"/>
+<g fill="none" stroke="#fff" opacity=".18" stroke-width="2"><path d="M0 560L300 460L600 560M0 640L300 500L600 640M0 740L300 540L600 740M300 460V800M150 480L-40 800M450 480L640 800"/></g>
+<rect x="150" y="70" width="300" height="130" fill="none" stroke="#fff" stroke-width="4" opacity=".5"/>
+<g stroke="#fff" opacity=".25" stroke-width="2"><path d="M150 100H450M150 135H450M150 170H450M200 70V200M250 70V200M300 70V200M350 70V200M400 70V200"/></g>
+<polygon points="0,420 420,300 440,336 0,470" fill="url(#tb)"/>
+<polygon points="0,500 400,370 420,404 0,550" fill="url(#to)"/>
+<polygon points="0,350 380,250 392,278 0,386" fill="url(#tb)" opacity=".6"/>
+<circle cx="380" cy="330" r="200" fill="url(#gl)" opacity=".45"/>
+<circle cx="380" cy="330" r="96" fill="#f8fafc"/>
+<g fill="none" stroke="#0b1030" stroke-width="5"><polygon points="380,290 414,316 401,356 359,356 346,316"/><path d="M380 290V250M414 316L450 304M401 356L426 392M359 356L334 392M346 316L310 304"/></g>
+<ellipse cx="380" cy="660" rx="110" ry="20" fill="#000" opacity=".35"/>
+</svg>

@@ -1,0 +1,15 @@
+# Paste a YouTube link after each "=" and that game's card gets its picture
+# AND a muted preview that plays on hover. Any YouTube link format works.
+# Use an official trailer, and make sure the video allows embedding.
+# Lines starting with # are ignored. Leave a line empty to keep the built-in artwork.
+#
+# Example:   valorant = https://www.youtube.com/watch?v=XXXXXXXXXXX
+
+valorant =
+league-of-legends =
+counter-strike-2 =
+dota-2 =
+rocket-league =
+fortnite =
+apex-legends =
+rainbow-six-siege =

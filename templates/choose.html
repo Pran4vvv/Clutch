@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Log in' if mode == 'login' else 'Join Clutch' }} · Clutch{% endblock %}
+{% block content %}
+<section class="choose">
+  <h1 class="display">{{ 'Log in' if mode == 'login' else 'Join Clutch' }}</h1>
+  <p class="lede">Choose how you'll use Clutch.</p>
+  {% set ep = 'login_as' if mode == 'login' else 'register_as' %}
+  <div class="role-grid">
+    <a class="role-card" href="{{ url_for(ep, who='player') }}">
+      <span class="role-no">01</span>
+      <h2>Player</h2>
+      <p class="muted">Build a team, find tournaments, register your squad and chat with your teammates.</p>
+      <span class="go">{{ 'Player login' if mode == 'login' else 'Create player account' }} &rarr;</span>
+    </a>
+    <a class="role-card org" href="{{ url_for(ep, who='organizer') }}">
+      <span class="role-no">02</span>
+      <h2>Organizer</h2>
+      <p class="muted">Create tournaments, start brackets and report match scores.</p>
+      <span class="go">{{ 'Organizer login' if mode == 'login' else 'Create organizer account' }} &rarr;</span>
+    </a>
+  </div>
+</section>
+{% endblock %}

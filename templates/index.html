@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block content %}
+{% from "_glyphs.html" import glyph %}
+{% from "_sections.html" import steps, faq_list, cta %}
+<section class="hero">
+  <h1 class="display hero-title">
+    <span class="line"><span>Run the bracket.</span></span>
+    <span class="line"><span>Own the final.</span></span>
+  </h1>
+  <p class="lede">Register your team, follow every round, and see who takes the title.</p>
+  {% if me and me.role == 'admin' %}<a class="btn" href="{{ url_for('new_tournament') }}">New tournament</a>
+  {% elif me %}<a class="btn" href="#tournaments">Browse tournaments</a>
+  {% else %}
+  <div class="hero-cta">
+    <a class="btn" href="{{ url_for('register_as', who='player') }}">Join as a player</a>
+    <a class="btn org" href="{{ url_for('register_as', who='organizer') }}">Organize tournaments</a>
+  </div>
+  <p class="muted hero-login">Already have an account? <a href="{{ url_for('login_as', who='player') }}">Player login</a> &middot; <a href="{{ url_for('login_as', who='organizer') }}">Organizer login</a></p>
+  {% endif %}
+</section>
+
+<section class="games" id="games" aria-label="Featured games">
+  <div class="games-pin">
+    <div class="games-head">
+      <h2>Featured games</h2>
+      <span class="hint"><span id="games-count">01 &ndash; 05 / {{ '%02d'|format(games|length) }}</span> <em>Scroll to explore</em></span>
+    </div>
+    <div class="games-view">
+      <div class="games-track" id="games-track">
+        {% for g in games %}
+        <a class="game" href="{{ url_for('index', q=g.key) }}#tournaments" style="--c1:{{ g.c1 }};--c2:{{ g.c2 }}" aria-label="{{ g.name }}: find tournaments">
+          <span class="game-art" data-letter="{{ g.name[0] }}"></span>
+          {% if g.img %}<img class="game-img" src="{{ g.img }}" data-fb="{{ g.img_fb or '' }}" alt="" loading="lazy" onerror="if(this.dataset.fb&amp;&amp;!this.dataset.tried){this.dataset.tried=1;this.src=this.dataset.fb}else{this.remove()}">{% endif %}
+          {{ glyph(g.slug) }}
+          {% if g.video %}<video muted loop playsinline preload="none" data-src="{{ g.video }}"></video>{% endif %}
+          {% if g.yt %}<span class="game-yt" data-yt="{{ g.yt }}"></span>{% endif %}
+          <span class="game-eq" aria-hidden="true"><i></i><i></i><i></i> Preview</span>
+          <span class="game-info">
+            <strong>{{ g.name }}</strong>
+            <small>{{ g.genre }}</small>
+            <span class="game-more">{{ g.tag }}<b>Find tournaments &rarr;</b></span>
+          </span>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="games-bar" aria-hidden="true"><i></i></div>
+  </div>
+</section>
+
+<section class="list" id="tournaments">
+  {% if q %}<div class="filter">Showing <b>{{ q }}</b> tournaments <a href="{{ url_for('index') }}#tournaments">Clear</a></div>{% endif %}
+  {% for t in tournaments %}
+  <a class="row reveal" style="--d:{{ loop.index0 * 70 }}ms" href="{{ url_for('tournament', tid=t.id) }}">
+    <div class="row-main">
+      <h2>{{ t.name }}</h2>
+      <p class="muted">{{ t.game }}{% if t.start_date %} · starts {{ t.start_date }}{% endif %}</p>
+    </div>
+    <div class="row-fill">
+      <div class="meter"><i style="--fill:{{ (t.n / t.max_teams * 100)|round|int }}%"></i></div>
+      <span class="muted">{{ t.n }} of {{ t.max_teams }} teams</span>
+    </div>
+    <div class="row-end">
+      <span class="pill {{ t.status }}">{{ t.status }}</span>
+      {% if t.champ %}<span class="champ">{{ t.champ }}</span>{% endif %}
+    </div>
+  </a>
+  {% else %}
+  <div class="empty panel">
+    <h2>{{ 'No ' ~ q ~ ' tournaments yet' if q else 'No tournaments yet' }}</h2>
+    <p class="muted">{% if me and me.role == 'admin' %}Create one to open registration.{% else %}Organizers create tournaments. Check back soon.{% endif %}</p>
+  </div>
+  {% endfor %}
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    {% for rep in range(2) %}{% for g in games %}<span>{{ g.name }}</span><i></i>{% endfor %}{% endfor %}
+  </div>
+</div>
+
+<section class="band" id="how">
+  <p class="eyebrow">How it works</p>
+  <h2 class="section-title reveal">From sign-up to the final in four steps</h2>
+  {{ steps() }}
+</section>
+
+<section class="band split" id="about">
+  <div>
+    <p class="eyebrow">About us</p>
+    <h2 class="section-title reveal">Built for the people who actually play</h2>
+    <p class="reveal" style="--d:80ms">Clutch takes the busywork out of running an esports event. Organizers set up a tournament in a minute, teams register themselves, and the bracket builds and updates on its own, so everyone can focus on the matches.</p>
+    <a class="btn ghost reveal" style="--d:160ms;margin-top:10px" href="{{ url_for('about') }}">More about Clutch</a>
+  </div>
+  <div class="values">
+    <div class="card reveal" style="--d:0ms"><b>Fair brackets</b><p class="muted">Random seeding and automatic byes, so nobody picks their path.</p></div>
+    <div class="card reveal" style="--d:120ms"><b>Fast setup</b><p class="muted">Create a tournament, pick a game and open registration in one form.</p></div>
+    <div class="card reveal" style="--d:240ms"><b>Made for teams</b><p class="muted">Rosters, private team chat and a tournament chat in one place.</p></div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <p class="eyebrow">FAQs</p>
+  <h2 class="section-title reveal">Questions, answered</h2>
+  {{ faq_list(faqs) }}
+  <a class="btn ghost reveal" style="margin-top:22px" href="{{ url_for('faq') }}">See all questions</a>
+</section>
+
+{{ cta(me) }}
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='games.js') }}"></script>{% endblock %}

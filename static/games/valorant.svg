@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12061f"/><stop offset=".55" stop-color="#4b1260"/><stop offset="1" stop-color="#c2243f"/></linearGradient>
+<radialGradient id="gl"><stop offset="0" stop-color="#ff4655" stop-opacity=".85"/><stop offset="1" stop-color="#ff4655" stop-opacity="0"/></radialGradient>
+<pattern id="sc" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="2" fill="#fff" opacity=".05"/></pattern>
+</defs>
+<rect width="600" height="800" fill="url(#bg)"/>
+<circle cx="300" cy="300" r="260" fill="url(#gl)"/>
+<polygon points="0,560 600,330 600,440 0,720" fill="#ff4655" opacity=".28"/>
+<polygon points="0,430 600,190 600,235 0,500" fill="#fff" opacity=".07"/>
+<polygon points="380,0 470,0 250,800 160,800" fill="#ff8a95" opacity=".12"/>
+<polygon points="520,0 560,0 420,800 380,800" fill="#fff" opacity=".07"/>
+<g fill="none" stroke="#fff" stroke-linecap="round">
+<circle cx="300" cy="300" r="150" stroke-width="7" opacity=".92"/>
+<circle cx="300" cy="300" r="92" stroke-width="3" opacity=".5"/>
+<path d="M300 90V196M300 404V510M90 300H196M404 300H510" stroke-width="9"/>
+<path d="M300 20V60M300 540V580M20 300H60M540 300H580" stroke-width="3" opacity=".5"/>
+</g>
+<circle cx="300" cy="300" r="9" fill="#fff"/>
+<g fill="#fff" opacity=".9"><polygon points="300,610 330,650 300,690 270,650"/></g>
+<polygon points="300,610 330,650 300,690 270,650" fill="none" stroke="#ff4655" stroke-width="3" transform="translate(0,0) scale(1)"/>
+<rect width="600" height="800" fill="url(#sc)"/>
+</svg>

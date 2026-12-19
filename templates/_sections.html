@@ -1,0 +1,46 @@
+{% macro steps() -%}
+<div class="steps draw">
+  {% for n, t, d in [
+    ('01', 'Create an account', 'Sign up as a player to compete, or as an organizer to run events.'),
+    ('02', 'Build your team', 'Name your team, add your players and invite teammates to the private chat.'),
+    ('03', 'Register', 'Pick an open tournament and register your team before the bracket starts.'),
+    ('04', 'Play it out', 'Follow every round, watch winners advance and see who takes the title.')] %}
+  <div class="step reveal" style="--d:{{ loop.index0 * 140 }}ms">
+    <span class="step-no">{{ n }}</span>
+    <h3>{{ t }}</h3>
+    <p class="muted">{{ d }}</p>
+  </div>
+  {% endfor %}
+</div>
+{%- endmacro %}
+
+{% macro faq_list(items) -%}
+<div class="faq">
+  {% for f in items %}
+  <div class="faq-item reveal" data-cat="{{ f.cat }}" style="--d:{{ loop.index0 * 70 }}ms">
+    <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a-{{ loop.index }}">
+      <span>{{ f.q }}</span><i class="plus" aria-hidden="true"></i>
+    </button>
+    <div class="faq-a" id="faq-a-{{ loop.index }}"><div><p>{{ f.a }}</p></div></div>
+  </div>
+  {% endfor %}
+</div>
+{%- endmacro %}
+
+{% macro cta(me) -%}
+<div class="reveal cta-wrap"><section class="cta-band">
+  <h2>Your bracket is waiting.</h2>
+  <p>Create a team, join a tournament and take your shot at the title.</p>
+  <div class="hero-cta" style="justify-content:center">
+    {% if me and me.role == 'admin' %}
+      <a class="btn light" href="{{ url_for('new_tournament') }}">New tournament</a>
+    {% elif me %}
+      <a class="btn light" href="{{ url_for('index') }}#tournaments">Browse tournaments</a>
+      <a class="btn dark" href="{{ url_for('teams') }}">Your teams</a>
+    {% else %}
+      <a class="btn light" href="{{ url_for('register_as', who='player') }}">Join as a player</a>
+      <a class="btn dark" href="{{ url_for('register_as', who='organizer') }}">Organize tournaments</a>
+    {% endif %}
+  </div>
+</section></div>
+{%- endmacro %}

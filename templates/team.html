@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}{{ t.name }} · Clutch{% endblock %}
+{% block content %}
+<section class="t-head">
+  <div><div class="tag big">{{ t.tag }}</div><h1 class="display">{{ t.name }}</h1></div>
+</section>
+
+{% if editable %}
+<form method="post" class="panel inline">
+  <label>In-game name <input name="ign" required></label>
+  <label>Role <input name="role" placeholder="e.g. Support"></label>
+  <button class="btn">Add player</button>
+</form>
+{% endif %}
+<section class="list">
+  {% for p in players %}
+  <div class="row reveal" style="--d:{{ loop.index0 * 60 }}ms">
+    <div class="row-main"><h2>{{ p.ign }}</h2><p class="muted">{{ p.role or 'No role set' }}</p></div>
+    {% if editable %}
+    <form method="post" action="{{ url_for('remove_player', pid=p.id) }}" data-confirm="Remove {{ p.ign }} from the team?"><button class="btn ghost danger small">Remove</button></form>
+    {% endif %}
+  </div>
+  {% else %}
+  <div class="empty panel"><h2>No players yet</h2><p class="muted">A team needs at least one player before it can register for a tournament.</p></div>
+  {% endfor %}
+</section>
+
+<section class="panel">
+  <h2>Chat access</h2>
+  <p class="muted">The team chat is private to the owner, the people added here, and admins.</p>
+  <div class="chips">
+    <span class="chip"><b>{{ owner.username }}</b> owner</span>
+    {% for m in members %}
+    <span class="chip"><b>{{ m.username }}</b>
+      {% if editable %}<form method="post" action="{{ url_for('remove_member', tid=t.id, uid=m.id) }}" class="chip-x"><button aria-label="Remove {{ m.username }}">&times;</button></form>{% endif %}
+    </span>
+    {% endfor %}
+  </div>
+  {% if editable %}
+  <form method="post" action="{{ url_for('add_member', tid=t.id) }}" class="inline" style="margin-top:18px">
+    <label>Add by username <input name="username" required placeholder="their Clutch username"></label>
+    <button class="btn small">Add</button>
+  </form>
+  {% endif %}
+</section>
+
+{% if can_chat %}
+<section class="panel chat" id="chat" data-url="{{ url_for('team_chat', tid=t.id) }}"
+         data-del="{{ url_for('team_chat_delete', mid=0) }}" data-me="{{ me.id if me else 0 }}"
+         data-admin="{{ 1 if me and me.role == 'admin' else 0 }}">
+  <h2>Team chat</h2>
+  <ol class="chat-log" id="chat-log" aria-live="polite"></ol>
+  <form id="chat-form" class="chat-form">
+    <input name="body" maxlength="300" placeholder="Message your team..." autocomplete="off" required aria-label="Message">
+    <button class="btn small">Send</button>
+  </form>
+  <p class="chat-err" id="chat-err" role="alert"></p>
+</section>
+{% else %}
+<p class="muted">The team chat is private to team members.</p>
+{% endif %}
+{% endblock %}
+{% block scripts %}{% if can_chat %}<script src="{{ url_for('static', filename='chat.js') }}"></script>{% endif %}{% endblock %}

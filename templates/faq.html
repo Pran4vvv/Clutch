@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% from "_sections.html" import faq_list, cta %}
+{% block title %}FAQs · Clutch{% endblock %}
+{% block content %}
+<section class="page-head">
+  <p class="eyebrow">FAQs</p>
+  <h1 class="display">Frequently asked questions</h1>
+  <p class="lede">Quick answers about teams, tournaments and how Clutch works.</p>
+</section>
+<div class="faq-tools" data-faq-filter>
+  <input type="search" placeholder="Search questions" aria-label="Search questions" autocomplete="off">
+  <div class="chiprow">
+    <button type="button" class="chipbtn on" data-cat="all">All</button>
+    <button type="button" class="chipbtn" data-cat="general">General</button>
+    <button type="button" class="chipbtn" data-cat="players">Players</button>
+    <button type="button" class="chipbtn" data-cat="organizers">Organizers</button>
+  </div>
+</div>
+{{ faq_list(faqs) }}
+<p class="muted" id="faq-none" hidden>No questions match that search. <a href="{{ url_for('contact') }}">Ask us instead</a>.</p>
+<p class="muted" style="margin-top:24px">Still stuck? <a href="{{ url_for('contact') }}">Send us a message</a>.</p>
+{{ cta(me) }}
+{% endblock %}
